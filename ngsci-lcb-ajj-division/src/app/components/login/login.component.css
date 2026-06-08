@@ -1,0 +1,30 @@
+:host {
+  display: block;
+  min-height: calc(100vh - 64px);
+  background-color: #303030;
+  color: white;
+}
+
+form {
+  width: 100%;
+  display: flex;
+ 
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+mat-form-field {
+  width: 700px;
+}
+
+button:not([mat-icon-button]) {
+  margin-top: 20px;
+  width: 200px;
+}
+
+input[formControlName="nom"],
+input[formcontrolname="nom"].mat-input-element {
+  color: #000 !important;
+  opacity: 1 !important;
+}

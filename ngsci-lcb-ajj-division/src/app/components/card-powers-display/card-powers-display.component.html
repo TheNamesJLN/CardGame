@@ -1,0 +1,19 @@
+<div class="card-powers-container" *ngIf="powers && powers.length > 0">
+  @if (!showAnimation) {
+      <mat-chip-set aria-label="Card Powers">
+      <mat-chip *ngFor="let power of powers" class="power-chip" [matTooltip]="getPowerName(power)">
+        <span class="power-name">{{ getPowerName(power) }}</span>
+        <span class="power-value" *ngIf="power.value > 0"> {{ power.value }}</span>
+      </mat-chip>
+    </mat-chip-set>
+  } @else {
+    <div class="animation-container">
+        <div *ngFor="let power of powers; let i = index" 
+           class="animated-power" 
+           [class.animating]="isAnimatingPower(i)"
+           [@fadeIn]="isAnimatingPower(i) ? 'visible' : 'hidden'">
+        <img class="animated-power-icon" [src]="getPowerIcon(power)" [alt]="getPowerName(power)"/>
+      </div>
+    </div>
+  }
+</div>

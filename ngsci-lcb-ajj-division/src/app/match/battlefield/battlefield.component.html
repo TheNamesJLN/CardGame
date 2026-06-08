@@ -1,0 +1,16 @@
+<div style="display: flex;position: relative; width: fit-content; margin: auto;">
+  <div class="container" [class.align-top]="align === 'top'" [class.align-bottom]="align === 'bottom'">
+    @for (card of cards; track card) {
+      <app-card
+        [id]="card.id"
+        class="card fadeIn"
+        [class.moving]="card.isMoving"
+        [class.attacking]="card.isAttacking"
+        [card]="card.card"
+        [health]="card.health"
+        [statuses]="card.statuses"
+        style="margin: 5px;">
+      </app-card>
+    }
+  </div>
+</div>

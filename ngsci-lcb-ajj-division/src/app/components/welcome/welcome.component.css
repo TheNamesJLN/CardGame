@@ -1,0 +1,12 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #e0e0e0;
+  background-color: #303030;
+}
+
+h2, p {
+  color: #e0e0e0;
+  text-align: center;
+}

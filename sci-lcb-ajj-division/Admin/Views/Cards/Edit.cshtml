@@ -1,0 +1,114 @@
+﻿@model Models.Models.ViewModels.CardEditViewModel
+
+@{
+    ViewData["Title"] = "Modifier";
+}
+
+<h1>Modifier</h1>
+
+<h4>Carte</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        @if (!Model.IsSpell)
+        {
+            <h5>Pouvoirs actuels</h5>
+            @if (Model.Powers.Any(p => p.IsSelected))
+            {
+                <ul class="list-group mb-3">
+                    @foreach (var power in Model.Powers.Where(p => p.IsSelected))
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>@power.PowerLabel @power.Value</span>
+                            <form asp-action="RemovePower" method="post" class="m-0">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="cardId" value="@Model.Id" />
+                                <input type="hidden" name="powerId" value="@power.PowerId" />
+                                <input type="hidden" name="returnToEdit" value="true" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Retirer</button>
+                            </form>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="text-muted">Aucun pouvoir associé.</p>
+            }
+        }
+        else
+        {
+            <h5>Pouvoir inhérent</h5>
+            @if (Model.Powers.Any(p => p.IsSelected))
+            {
+                <ul class="list-group mb-3">
+                    @foreach (var power in Model.Powers.Where(p => p.IsSelected))
+                    {
+                        <li class="list-group-item">
+                            <span>@power.PowerLabel @power.Value</span>
+                        </li>
+                    }
+                </ul>
+            }
+        }
+
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Cost" class="control-label"></label>
+                <input asp-for="Cost" class="form-control" />
+                <span asp-validation-for="Cost" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="ImageUrl" class="control-label"></label>
+                <input asp-for="ImageUrl" class="form-control" />
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+            </div>
+
+            @if (!Model.IsSpell)
+            {
+                <div class="form-check mb-3">
+                    <input asp-for="IsSpell" class="form-check-input" />
+                    <label asp-for="IsSpell" class="form-check-label"></label>
+                </div>
+
+                <hr />
+                <h5>Ajouter un pouvoir</h5>
+                <div class="form-group border rounded p-2 mb-2">
+                    <label class="control-label">Pouvoir</label>
+                    <select asp-for="SelectedPowerId" class="form-control mb-2">
+                        <option value="">-- Sélectionner un pouvoir --</option>
+                        @foreach (var availablePower in Model.Powers)
+                        {
+                            <option value="@availablePower.PowerId">@availablePower.PowerLabel</option>
+                        }
+                    </select>
+
+                    <label asp-for="SelectedPowerValue" class="control-label mt-2"></label>
+                    <input asp-for="SelectedPowerValue" class="form-control" type="number" min="0" />
+                </div>
+            }
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Sauvegarder" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Retour à la liste</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

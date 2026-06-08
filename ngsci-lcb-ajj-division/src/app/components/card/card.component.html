@@ -1,0 +1,40 @@
+@if (show=='front') {
+  <mat-card class="infinite-card">
+    <mat-card-header>
+      <div mat-card-avatar class="infinite-card-mana-cost">
+        {{card?.cost}} <i class="fas fa-gem"></i>
+      </div>
+      <mat-card-title>{{card?.name}}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="infinite-card-content" style="background-image: url({{card?.imageUrl}});">
+      @if ((card?.cardPowers || card?.powers)?.length) {
+        <app-card-powers-display class="powers-overlay" [powers]="card?.cardPowers || card?.powers"></app-card-powers-display>
+      }
+      <div class="status-badges" *ngIf="statuses && statuses.length">
+        @for (s of statuses; track s.statusId) {
+          <div class="status-badge" [title]="s.status?.description || s.status?.name" [class.status-changed]="s._justChanged">
+            <img *ngIf="s.status?.iconURL || s.status?.IconURL" [src]="s.status?.iconURL || s.status?.IconURL" alt="{{s.status?.name}}"/>
+            <span *ngIf="!s.status?.iconURL">{{s.status?.name === 'Poison' ? '☠️' : (s.status?.name === 'Stunned' ? '💫' : '★')}}</span>
+            <span class="status-value">{{s.value}}</span>
+            <span *ngIf="s._justChanged && (s._delta ?? 0) !== 0" class="status-delta" [class.positive]="(s._delta ?? 0)>0" [class.negative]="(s._delta ?? 0)<0">{{ (s._delta ?? 0)>0 ? '+' + (s._delta ?? 0) : (s._delta ?? 0) }}</span>
+          </div>
+        }
+      </div>
+      <table style="font-size: 2em; font-size: 2em; width: fit-content; text-shadow: 2px 2px 2px black; margin-top: auto;">
+        <tr>
+          <td><i class="fas fa-fist-raised"></i></td>
+          <td>{{card?.attack}}</td>
+        </tr>
+        <tr>
+          <td><i class="fas fa-shield-alt"></i></td>
+          <td>{{health}}</td>
+        </tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+}
+
+@if (show=='back') {
+  <mat-card  class="infinite-card" style="background-image: url({{beautifulBackUrl}});">
+  </mat-card>
+}

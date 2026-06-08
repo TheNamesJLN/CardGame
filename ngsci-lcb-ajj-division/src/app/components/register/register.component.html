@@ -1,0 +1,90 @@
+<div style="display: flex; justify-content: center; align-items: center; padding-top: 24px; flex-direction: column; gap: 16px;">
+
+  <h2>Bienvenue</h2>
+
+  <p>Entrez vos données pour vous créer un compte!</p>
+
+
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+  <mat-form-field>
+    <input matInput type="text" placeholder="Votre nom" formControlName="nom" style="color: black;"/>
+    @if(formGroup.get('nom')?.hasError('required')) {
+    <mat-error> Votre nom est <strong>requis</strong> </mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field>
+    <input
+      matInput
+      type="email"
+      placeholder="Courriel"
+      formControlName="courriel"
+    />
+    @if(formGroup.get('courriel')?.hasError('email') &&
+    !formGroup.get('courriel')?.hasError('required')) {
+    <mat-error> Entrez une adresse courriel valide! </mat-error>
+    }
+    @if (formGroup.get('courriel')?.hasError('required')) {
+    <mat-error> Le courriel est <strong>requis</strong> </mat-error>
+    }
+    @if(formGroup.get('courriel')?.hasError('userExists') &&
+    !formGroup.get('courriel')?.hasError('required') &&
+    !formGroup.get('courriel')?.hasError('email')) {
+    <mat-error> Un utilisateur avec ce courriel existe deja. </mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field>
+    <input
+        matInput
+        [type]="showPassword ? 'text' : 'password'"
+        placeholder="Mot de passe"
+        formControlName="password"
+    />
+    <button mat-icon-button matSuffix (click)="showPassword = !showPassword" type="button">
+    <mat-icon>{{showPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+    </button>
+    @if(formGroup.get('password')?.hasError('required')) {
+    <mat-error>Votre mot de passe est <strong>requis</strong></mat-error>
+    } @else if(formGroup.get('password')?.hasError('minLength')) {
+    <mat-error>Au moins <strong>8 caractères</strong> requis</mat-error>
+    } @else if(formGroup.get('password')?.hasError('majuscule')) {
+    <mat-error>Au moins <strong>une majuscule</strong> requise</mat-error>
+    } @else if(formGroup.get('password')?.hasError('minuscule')) {
+    <mat-error>Au moins <strong>une minuscule</strong> requise</mat-error>
+    } @else if(formGroup.get('password')?.hasError('chiffre')) {
+    <mat-error>Au moins <strong>un chiffre</strong> requis</mat-error>
+    } @else if(formGroup.get('password')?.hasError('special')) {
+    <mat-error>Au moins <strong>un caractère spécial</strong> requis</mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field>
+    <input
+        matInput
+        [type]="showPasswordCheck ? 'text' : 'password'"
+        placeholder="Confirmation du mot de passe"
+        formControlName="passwordCheck"
+    />
+     <button mat-icon-button matSuffix (click)="showPasswordCheck = !showPasswordCheck" type="button">
+    <mat-icon>{{showPasswordCheck ? 'visibility_off' : 'visibility'}}</mat-icon>
+    </button>
+    @if(formGroup.get('passwordCheck')?.hasError('passwordVerification') &&
+    !formGroup.get('passwordCheck')?.hasError('required')) {
+    <mat-error> Ce mot de passe n'est pas le même que vous avez entré!</mat-error>
+    }
+    @if(formGroup.get('passwordCheck')?.hasError('required')) {
+    <mat-error> Vous devez <strong>confirmer</strong> votre mot de passe</mat-error>
+    }
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" [disabled]="!formGroup.valid || isSubmitting">
+    Enregistrer
+  </button>
+
+  @if (debugMessage) {
+  <p>{{ debugMessage }}</p>
+  }
+</form>
+
+<p>Vous avez déjà un compte?</p>
+  <button mat-raised-button color="accent" (click)="login()" style="align-self: center;">Se connecter</button>
+
+  </div>

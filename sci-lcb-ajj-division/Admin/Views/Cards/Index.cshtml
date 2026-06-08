@@ -1,0 +1,123 @@
+﻿@model IEnumerable<Models.Models.Card>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Créer une carte</a>
+</p>
+
+@{
+    var cardList = Model.Where(c => !c.IsSpell).ToList();
+    var spellList = Model.Where(c => c.IsSpell).ToList();
+}
+
+@if (cardList.Any())
+{
+    <h2>Cartes</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Name)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Cost)
+                </th>
+                <th>
+                    Image
+                </th>
+                <th>
+                    Pouvoirs
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in cardList)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Cost)
+                </td>
+                <td>
+                    <img src=@item.ImageUrl alt="Image carte" width="150" />
+                </td>
+                <td>
+                    @if (item.CardPowers != null && item.CardPowers.Any())
+                    {
+                        <ul class="list-group">
+                            @foreach (var cardPower in item.CardPowers.OrderBy(cp => cp.PowerId))
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span class="d-flex align-items-center gap-2">
+                                        <strong>@(cardPower.Power?.Name ?? $"POWER {cardPower.PowerId}")</strong> @cardPower.Value
+                                    </span>
+                                    <form asp-action="RemovePower" method="post" class="m-0">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="cardId" value="@item.Id" />
+                                        <input type="hidden" name="powerId" value="@cardPower.PowerId" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Retirer</button>
+                                    </form>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@if (spellList.Any())
+{
+    <h2>Spells</h2>
+    <div class="row">
+        @foreach (var spell in spellList)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src=@spell.ImageUrl class="card-img-top" alt="@spell.Name" />
+                    <div class="card-body">
+                        <h5 class="card-title">@spell.Name</h5>
+                        @if (spell.CardPowers != null && spell.CardPowers.Any())
+                        {
+                            <div class="card-text">
+                                <ul class="list-group list-group-flush">
+                                    @foreach (var power in spell.CardPowers.OrderBy(cp => cp.PowerId))
+                                    {
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span class="d-flex align-items-center gap-2">
+                                                @if (!string.IsNullOrEmpty(power.Power?.IconURL))
+                                                {
+                                                    <img src="@power.Power.IconURL" alt="@power.Power.Name" width="20" height="20" />
+                                                }
+                                                <strong>@(power.Power?.Name ?? $"POWER {power.PowerId}")</strong>
+                                            </span>
+                                            <span class="badge bg-primary rounded-pill">@power.Value</span>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                    </div>
+                    <div class="card-footer">
+                        <a asp-action="Edit" asp-route-id="@spell.Id" class="btn btn-sm btn-primary">Modifier</a>
+                        <a asp-action="Delete" asp-route-id="@spell.Id" class="btn btn-sm btn-danger">Supprimer</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

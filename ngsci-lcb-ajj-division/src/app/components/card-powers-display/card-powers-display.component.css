@@ -1,0 +1,76 @@
+.card-powers-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 4px;
+  min-height: 32px;
+}
+
+mat-chip-set {
+  width: 100%;
+  justify-content: center;
+}
+
+mat-chip {
+  font-size: 10px;
+  font-weight: bold;
+  height: 24px;   
+  line-height: normal;
+  padding: 0 6px;
+  background-color: rgba(0, 0, 0, 0.75) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  text-transform: uppercase;
+}
+
+::ng-deep .power-chip .mdc-evolution-chip__action {
+  padding: 0 4px;
+}
+
+::ng-deep .power-chip .mdc-evolution-chip__text-label {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.power-name {
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+.power-value {
+  margin-left: 5px;
+  color: #ff4444 !important; 
+  font-weight: 900;
+  font-size: 11px;
+}
+
+.animation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+  flex-wrap: wrap;
+}
+
+.animated-power {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+
+.animated-power.animating {
+  opacity: 1;
+}
+
+.animated-power-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+}

@@ -1,0 +1,44 @@
+.container {
+  padding: 5px; 
+  display: flex;
+  position: relative;
+  width: fit-content;
+  margin: auto;
+  transform: scale(0.7);
+}
+
+/* Les <app-card> reçoivent les classes via battlefield.component.html */
+.card {
+  display: inline-block;
+  will-change: transform;
+  transition: transform 240ms linear;
+}
+
+.card.moving {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 50, 50, 0.25);
+}
+
+.card.damaged {
+  animation: card-damage-flash 300ms ease-in-out;
+}
+
+@keyframes card-damage-flash {
+  0% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 0 rgba(0,0,0,0)); }
+  30% { transform: translateY(-6px) scale(1.02); filter: drop-shadow(0 6px 12px rgba(255,0,0,0.25)); }
+  60% { transform: translateY(3px) scale(1.01); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Avance lors d'une attaque: la carte se déplace en ligne droite vers l'adversaire (axe Y).
+   - battlefield du bas (joueur): on monte (vers l'adversaire en haut)
+   - battlefield du haut (adversaire): on descend (vers le joueur en bas) */
+.container.align-bottom .card.attacking {
+  transform: translateY(-60px) scale(1.02);
+  z-index: 20;
+}
+
+.container.align-top .card.attacking {
+  transform: translateY(60px) scale(1.02);
+  z-index: 20;
+}

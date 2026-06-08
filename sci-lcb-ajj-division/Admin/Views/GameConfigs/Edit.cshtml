@@ -1,0 +1,50 @@
+﻿@model Models.Models.GameConfig
+
+@{
+    ViewData["Title"] = "Modifier";
+}
+
+<h1>Modifier</h1>
+
+<h4>Configuration</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="NbCardsToDraw" class="control-label"></label>
+                <input asp-for="NbCardsToDraw" class="form-control" />
+                <span asp-validation-for="NbCardsToDraw" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ManaByTurn" class="control-label"></label>
+                <input asp-for="ManaByTurn" class="form-control" />
+                <span asp-validation-for="ManaByTurn" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NbDecksMax" class="control-label"></label>
+                <input asp-for="NbDecksMax" class="form-control" />
+                <span asp-validation-for="NbDecksMax" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="NbCardsMaxByDeck" class="control-label"></label>
+                <input asp-for="NbCardsMaxByDeck" class="form-control" />
+                <span asp-validation-for="NbCardsMaxByDeck" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Sauvegarder" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Retourner à la liste</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

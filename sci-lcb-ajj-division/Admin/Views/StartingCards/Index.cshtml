@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Models.Models.StartingCard>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Créer une carte de départ</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Carte
+            </th>
+            <th>
+                Image
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Card.Name)
+            </td>
+            <td>
+                <img src=@item.Card.ImageUrl alt="Image carte depart" width="150"/>
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

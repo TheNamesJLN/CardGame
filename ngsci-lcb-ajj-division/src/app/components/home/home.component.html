@@ -1,0 +1,33 @@
+<div class="limbus-wrapper">
+  <header class="header">
+    <div class="header-top">
+      <div class="logo-area">
+        <span class="logo-label">Limbus Company — Dossier No. 7</span>
+        <h1 class="logo-title">ACCUEIL</h1>
+        <p class="logo-sub">Accueil — raccourcis et actions</p>
+      </div>
+      <div class="header-stamp">
+        <div class="stamp-box">
+          <div class="stamp-text">CONFIDENTIEL</div>
+          <div class="stamp-text stamp-text-small">L-Corp / Dept. de Récupération</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls-bar" style="flex-wrap: wrap; gap: 12px;">
+    <button class="limbus-btn limbus-btn--confirm" (click)="joinMatch()">Joindre une partie</button>
+    <button class="limbus-btn" (click)="testPrivateData()">Test PrivateData</button>
+    <button class="limbus-btn" (click)="myCards()">Mes cartes</button>
+    <button class="limbus-btn" (click)="shop()">Magasin</button>
+    <button class="limbus-btn" (click)="myDecks()">Mes Decks</button>
+  </div>
+
+  <section style="padding: 24px 48px;">
+    <p style="color: var(--ink-dim);">Utilisez les boutons ci‑dessous pour accéder rapidement aux fonctionnalités principales.</p>
+  </section>
+
+  <router-outlet></router-outlet>
+</div>
+
+

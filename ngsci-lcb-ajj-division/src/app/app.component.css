@@ -1,0 +1,13 @@
+mat-toolbar {
+	display: flex;
+	background-color: #1f2023;
+	color: #ffffff;
+}
+
+input[formControlName="nom"],
+input[formcontrolname="nom"].mat-input-element {
+  color: #000 !important;
+  opacity: 1 !important;
+}
+
+

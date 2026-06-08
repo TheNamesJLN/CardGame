@@ -1,0 +1,312 @@
+<div class="limbus-wrapper">
+    <div class="limbus-wrapper">
+  <header class="header">
+    <div class="header-top">
+      <div class="logo-area">
+        <span class="logo-label">Limbus Company — Dossier No. 7</span>
+        <h1 class="logo-title">MES DECKS</h1>
+        <p class="logo-sub">Catalogue des équipes formées — usage interne seulement</p>
+      </div>
+      <div class="header-stamp">
+        <div class="stamp-box">
+          <div class="stamp-text">CONFIDENTIEL</div>
+          <div class="stamp-text stamp-text-small">L-Corp / Dept. de Récupération</div>
+        </div>
+      </div>
+    </div>
+  </header>
+<div class="controls-bar">
+  <span class="sort-label">Mes Decks :</span>
+
+  <span class="count-badge">
+    <strong>{{ decks.length }}</strong> / {{ config.maxDecks }} decks
+  </span>
+
+  <button
+    class="limbus-btn"
+    [class.limbus-btn--disabled]="!canCreateDeck"
+    (click)="toggleCreateForm()"
+    [disabled]="!canCreateDeck"
+  >
+    <i class="fas fa-plus"></i>
+    {{ showCreateForm ? 'Annuler' : 'Nouveau Deck' }}
+  </button>
+</div>
+
+<div class="message-bar" *ngIf="errorMessage || successMessage">
+  <span class="msg msg--error" *ngIf="errorMessage">
+    <i class="fas fa-skull"></i> {{ errorMessage }}
+  </span>
+  <span class="msg msg--success" *ngIf="successMessage">
+    <i class="fas fa-check"></i> {{ successMessage }}
+  </span>
+</div>
+
+<div class="create-form" *ngIf="showCreateForm">
+  <div class="section-rule">
+    <div class="section-rule-line"></div>
+    <span class="section-rule-text">Nouveau Dossier</span>
+    <div class="section-rule-line section-rule-line-right"></div>
+  </div>
+  <div class="create-form-inner">
+    <div class="select-wrapper">
+      <span class="sort-field">Désignation</span>
+      <input
+        class="limbus-input"
+        type="text"
+        [(ngModel)]="newDeckName"
+        placeholder="Nom du deck…"
+        (keyup.enter)="createDeck()"
+        maxlength="40"
+      />
+    </div>
+    <button class="limbus-btn limbus-btn--confirm" (click)="createDeck()">
+      <i class="fas fa-folder-plus"></i> Créer
+    </button>
+  </div>
+</div>
+
+<section class="cards-section">
+  <div class="section-rule">
+    <div class="section-rule-line"></div>
+    <span class="section-rule-text">Registre des Decks</span>
+    <div class="section-rule-line section-rule-line-right"></div>
+  </div>
+
+  <div class="deck-grid" *ngIf="decks.length > 0; else emptyDecks">
+    <div
+      class="deck-card"
+      *ngFor="let deck of decks; let i = index"
+      [class.deck-card--current]="deck.isCurrent"
+      [style.animation-delay]="i * 0.07 + 's'"
+    >
+      <div class="rarity-stripe" [class.rarity-stripe--current]="deck.isCurrent"></div>
+
+      <div class="deck-card-header">
+        <span class="deck-name">{{ deck.name }}</span>
+        <span class="current-badge" *ngIf="deck.isCurrent">
+          <i class="fas fa-star"></i> Courant
+        </span>
+      </div>
+
+      <div class="deck-meta">
+        <span class="deck-count">
+          <i class="fas fa-layer-group"></i>
+          {{ deck.deckCards.length }} / {{ config.maxCardsPerDeck }} cartes
+        </span>
+      </div>
+
+      <div class="deck-preview" *ngIf="deck.deckCards.length > 0">
+        <img
+          *ngFor="let dc of deck.deckCards.slice(0, 12)"
+          class="preview-thumb"
+          [src]="dc.ownedCard?.card?.imageUrl"
+          [alt]="dc.ownedCard?.card?.name"
+          [title]="dc.ownedCard?.card?.name"
+        />
+      </div>
+      <div class="deck-preview deck-preview--empty" *ngIf="deck.deckCards.length === 0">
+        <span class="empty-hint">Aucune carte assignée</span>
+      </div>
+
+      <div class="deck-actions">
+        <button class="deck-btn deck-btn--edit" (click)="openCardPanel(deck)" title="Gérer les cartes">
+          <i class="fas fa-edit"></i> Cartes
+        </button>
+        <button
+          class="deck-btn deck-btn--current"
+          (click)="makeCurrent(deck)"
+          [disabled]="deck.isCurrent"
+          [class.deck-btn--disabled]="deck.isCurrent"
+          title="Rendre courant"
+        >
+          <i class="fas fa-star"></i> Activer
+        </button>
+        <button
+          class="deck-btn deck-btn--delete"
+          (click)="deleteDeck(deck)"
+          [disabled]="deck.isCurrent"
+          [class.deck-btn--disabled]="deck.isCurrent"
+          [title]="deck.isCurrent ? 'Impossible de supprimer le deck courant' : 'Supprimer'"
+        >
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyDecks>
+    <div class="empty-state">
+      <i class="fas fa-folder-open empty-icon"></i>
+      <p class="empty-text">Aucun deck archivé. Créez votre premier dossier.</p>
+    </div>
+  </ng-template>
+</section>
+
+<div class="panel-backdrop" *ngIf="showCardPanel" (click)="closeCardPanel()"></div>
+
+<aside class="card-panel" *ngIf="showCardPanel && selectedDeck">
+  <div class="panel-header">
+    <div class="logo-area">
+      <span class="logo-label">Gestion du deck</span>
+      <h2 class="panel-title">{{ selectedDeck.name }}</h2>
+      <p class="logo-sub">
+        {{ selectedDeck.deckCards.length }} / {{ config.maxCardsPerDeck }} cartes
+      </p>
+    </div>
+    <button class="close-btn" (click)="closeCardPanel()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <div class="panel-section">
+    <div class="section-rule">
+      <div class="section-rule-line"></div>
+      <span class="section-rule-text">Dans le deck</span>
+      <div class="section-rule-line section-rule-line-right"></div>
+    </div>
+
+    <div class="panel-cards-grid" *ngIf="selectedDeck.deckCards.length > 0; else emptyDeck">
+      <div class="card panel-card" *ngFor="let dc of selectedDeck.deckCards">
+        <div class="card-header">
+          <div class="card-cost">
+            <span class="card-cost-num">{{ dc.ownedCard?.card?.cost }}</span>
+            <i class="fas fa-gem"></i>
+          </div>
+          <span class="card-name">{{ dc.ownedCard?.card?.name }}</span>
+        </div>
+        <div class="card-image-wrap">
+          <img class="card-img" [src]="dc.ownedCard?.card?.imageUrl" [alt]="dc.ownedCard?.card?.name" loading="lazy">
+          <app-card-powers-display
+            *ngIf="(dc.ownedCard?.card?.cardPowers || dc.ownedCard?.card?.powers)?.length"
+            class="powers-overlay"
+            [powers]="dc.ownedCard?.card?.cardPowers || dc.ownedCard?.card?.powers"
+          ></app-card-powers-display>
+          <span class="card-id-overlay"></span>
+        </div>
+        <div class="card-stats">
+          <div class="stat">
+            <i class="fas fa-fist-raised stat-icon"></i>
+            <div>
+              <span class="stat-val">{{ dc.ownedCard?.card?.attack }}</span>
+              <span class="stat-label"> Attaque</span>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <i class="fas fa-shield-alt stat-icon"></i>
+            <div>
+              <span class="stat-val">{{ dc.ownedCard?.card?.health }}</span>
+              <span class="stat-label"> Défense</span>
+            </div>
+          </div>
+        </div>
+        <button class="remove-card-btn" (click)="removeCard(dc)" title="Retirer du deck">
+          <i class="fas fa-minus-circle"></i> Retirer
+        </button>
+      </div>
+    </div>
+
+    <ng-template #emptyDeck>
+      <div class="empty-state empty-state--small">
+        <p class="empty-text">Ce deck est vide.</p>
+      </div>
+    </ng-template>
+  </div>
+
+  <div class="panel-section">
+    <div class="section-rule">
+      <div class="section-rule-line"></div>
+      <span class="section-rule-text">Ajouter une carte</span>
+      <div class="section-rule-line section-rule-line-right"></div>
+    </div>
+
+    <div class="controls-bar controls-bar--panel">
+      <span class="sort-label">Trier :</span>
+      <div class="sort-group">
+        <div class="select-wrapper">
+          <span class="sort-field">Champ</span>
+          <select class="limbus-select" [(ngModel)]="sortField">
+            <option value="attack">Attaque</option>
+            <option value="health">Défense</option>
+            <option value="cost">Coût Mana</option>
+          </select>
+        </div>
+        <div class="divider-line"></div>
+        <div class="select-wrapper">
+          <span class="sort-field">Ordre</span>
+          <select class="limbus-select" [(ngModel)]="sortOrder">
+            <option value="desc">Décroissant</option>
+            <option value="asc">Croissant</option>
+          </select>
+        </div>
+      </div>
+      <span class="count-badge">
+        <strong>{{ addableCards.length }}</strong> disponibles
+      </span>
+    </div>
+
+    <div class="limit-warning" *ngIf="!canAddCard">
+      <i class="fas fa-exclamation-triangle"></i>
+      Limite de {{ config.maxCardsPerDeck }} cartes atteinte.
+    </div>
+
+    <div class="panel-cards-grid" *ngIf="sortedAddableCards.length > 0; else noAddable">
+      <div
+        class="card panel-card"
+        *ngFor="let oc of sortedAddableCards; let i = index"
+        [style.animation-delay]="i * 0.04 + 's'"
+        [class.card--disabled]="!canAddCard"
+      >
+        <div class="card-header">
+          <div class="card-cost">
+            <span class="card-cost-num">{{ oc.card.cost }}</span>
+            <i class="fas fa-gem"></i>
+          </div>
+          <span class="card-name">{{ oc.card.name }}</span>
+        </div>
+        <div class="card-image-wrap">
+          <img class="card-img" [src]="oc.card.imageUrl" [alt]="oc.card.name" loading="lazy">
+          <app-card-powers-display
+            *ngIf="(oc.card.cardPowers || oc.card.powers)?.length"
+            class="powers-overlay"
+            [powers]="oc.card.cardPowers || oc.card.powers"
+          ></app-card-powers-display>
+          <span class="card-id-overlay"></span>
+        </div>
+        <div class="card-stats">
+          <div class="stat">
+            <i class="fas fa-fist-raised stat-icon"></i>
+            <div>
+              <span class="stat-val">{{ oc.card.attack }}</span>
+              <span class="stat-label"> Attaque</span>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <i class="fas fa-shield-alt stat-icon"></i>
+            <div>
+              <span class="stat-val">{{ oc.card.health }}</span>
+              <span class="stat-label"> Défense</span>
+            </div>
+          </div>
+        </div>
+        <button
+          class="add-card-btn"
+          (click)="addCard(oc)"
+          [disabled]="!canAddCard"
+          title="Ajouter au deck"
+        >
+          <i class="fas fa-plus-circle"></i> Ajouter
+        </button>
+      </div>
+    </div>
+
+    <ng-template #noAddable>
+      <div class="empty-state empty-state--small">
+        <p class="empty-text">Toutes vos cartes sont déjà dans ce deck.</p>
+      </div>
+    </ng-template>
+  </div>
+</aside>
+</div>

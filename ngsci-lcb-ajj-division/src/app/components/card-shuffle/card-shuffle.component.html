@@ -1,0 +1,76 @@
+<div class="controls-bar">
+    <span class="sort-label">Trier :</span>
+
+    <div class="sort-group">
+      <div class="select-wrapper">
+        <span class="sort-field">Champ</span>
+        <select class="limbus-select" [(ngModel)]="sortField" (change)="sortCards()">
+          <option value="attack">Attaque</option>
+          <option value="health">Défense</option>
+          <option value="cost">Coût Mana</option>
+
+        </select>
+      </div>
+
+      <div class="divider-line"></div>
+
+      <div class="select-wrapper">
+        <span class="sort-field">Ordre</span>
+        <select class="limbus-select" [(ngModel)]="sortOrder" (change)="sortCards()">
+          <option value="desc">Décroissant</option>
+          <option value="asc">Croissant</option>
+        </select>
+      </div>
+    </div>
+
+    <span class="count-badge"><strong>{{ sortedCards.length }}</strong> identités archivées</span>
+  </div>
+
+<section class="cards-section">
+    <div class="section-rule">
+      <div class="section-rule-line"></div>
+      <span class="section-rule-text">Registre des sujets</span>
+      <div class="section-rule-line section-rule-line-right"></div>
+    </div>
+
+    <div class="cards-grid">
+      <div
+        class="card"
+        *ngFor="let c of sortedCards; let i = index"
+        [style.animation-delay]="i * 0.055 + 's'"
+        (click)="onCardClick(c)"
+      >
+        <div class="card-header">
+          <div class="card-cost">
+            <span class="card-cost-num">{{ c.cost }}</span>
+            <i class="fas fa-gem"></i>
+          </div>
+          <span class="card-name">{{ c.name }}</span>
+        </div>
+
+        <div class="card-image-wrap">
+          <img class="card-img" [src]="c.imageUrl" [alt]="c.name" loading="lazy">
+          <app-card-powers-display *ngIf="(c.cardPowers || c.powers)?.length" class="powers-overlay" [powers]="c.cardPowers || c.powers"></app-card-powers-display>
+          <span class="card-id-overlay"></span>
+        </div>
+
+        <div class="card-stats">
+          <div class="stat">
+            <i class="fas fa-fist-raised"></i>
+            <div>
+              <span class="stat-val">{{ c.attack }}</span>
+              <span class="stat-label">Attaque</span>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <i class="fas fa-shield-alt"></i>
+            <div>
+              <span class="stat-val">{{ c.health }}</span>
+              <span class="stat-label">Défense</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,38 @@
+<div style="display: flex; justify-content: center; align-items: center; padding-top: 24px; flex-direction: column; gap: 16px;">
+
+  <h2>Bienvenue</h2>
+
+  <p>Connectez-vous avec votre nom d'utilisateur et votre mot de passe.</p>
+
+ <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+  <mat-form-field>
+    <input matInput type="text" placeholder="Votre nom" formControlName="nom" />
+    @if(formGroup.get('nom')?.hasError('required')) {
+    <mat-error> Votre nom est <strong>requis</strong> </mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field>
+    <input
+      matInput
+      type="password"
+      placeholder="Mot de passe"
+      formControlName="password"
+    />
+@if (formGroup.get('password')?.hasError('required')) {
+    <mat-error> Le mot de passe est <strong>requis</strong> </mat-error>
+    } 
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" [disabled]="!formGroup.valid || isSubmitting">
+    Login
+  </button>
+
+  @if (debugMessage) {
+    <p>{{ debugMessage }}</p>
+  }
+</form>
+
+  <p>Pas encore de compte ?</p>
+  <button mat-raised-button color="accent" (click)="register()" style="align-self: center;">Créer un compte</button>
+</div>
+
